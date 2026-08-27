@@ -1,0 +1,232 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  fileName: string;      // shown in the "open tab", e.g. index.astro
+  title: string;         // <title> tag
+  description?: string;
+}
+
+const { fileName, title, description = 'Personal site & project log.' } = Astro.props;
+const path = Astro.url.pathname;
+
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path.startsWith(href);
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="explorer">
+        <div class="explorer-brand">
+          <span class="dot" aria-hidden="true"></span>
+          Rafi Bima Tjahyadi<span class="cursor">_</span>
+        </div>
+
+        <div class="explorer-label">EXPLORER</div>
+        <nav class="tree" aria-label="Navigasi utama">
+          <a class:list={["tree-item", { active: isActive('/') }]} href="/">
+            index
+          </a>
+          <a class:list={["tree-item", { active: isActive('/projects') }]} href="/projects">
+            projects
+          </a>
+          <a class:list={["tree-item", { active: isActive('/blog') }]} href="/blog">
+            blog
+          </a>
+          <a class:list={["tree-item", { active: isActive('/contact') }]} href="/contact">
+            Contact
+          </a>
+        </nav>
+
+        <div class="explorer-footer">
+          <span class="eyebrow">connect</span>
+          <div class="socials">
+            <a href="https://github.com/Rafi8818" target="_blank" rel="noopener">github</a>
+            <a href="https://www.linkedin.com/in/rafi-bima-tjahjadi-b2ba5b343" target="_blank" rel="noopener">linkedin</a>
+            <a href="mailto:bimbimrafi08@gmail.com">email</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <div class="tabbar" role="tablist" aria-label="File terbuka">
+          <div class="tab active" role="tab" aria-selected="true">
+            <span class="glyph">●</span>{fileName}
+          </div>
+        </div>
+        <main class="content">
+          <slot />
+        </main>
+      </div>
+    </div>
+
+    <style>
+      .app {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        min-height: 100vh;
+      }
+
+      /* ---- Sidebar / explorer ---- */
+      .explorer {
+        background: #e9eae4;
+        border-right: 1px solid var(--line);
+        padding: 1.5rem 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.75rem;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+      }
+
+      .explorer-brand {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 0.01em;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        line-height: 1.3;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        display: inline-block;
+      }
+      .cursor {
+        color: var(--accent);
+        animation: blink 1.1s steps(1) infinite;
+      }
+      @keyframes blink { 50% { opacity: 0; } }
+
+      .explorer-label {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        color: var(--ink-soft);
+      }
+
+      .tree {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        font-family: var(--font-mono);
+        font-size: 0.88rem;
+      }
+      .tree-item {
+        color: var(--ink);
+        padding: 0.35rem 0.5rem;
+        padding-left: calc(0.5rem - 3px);
+        border-left: 3px solid transparent;
+        border-radius: var(--radius);
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        transition: background 0.12s ease, border-color 0.12s ease;
+      }
+      .tree-item:hover { background: var(--sage-soft); text-decoration: none; }
+      .tree-item.active {
+        background: var(--accent-soft);
+        border-left-color: var(--accent);
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .glyph {
+        width: 1em;
+        text-align: center;
+        color: var(--sage);
+        font-size: 0.85em;
+      }
+      .tree-item.active .glyph { color: var(--accent); }
+
+      .explorer-footer {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .socials {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+      }
+
+      /* ---- Workspace / editor pane ---- */
+      .workspace {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .tabbar {
+        border-bottom: 1px solid var(--line);
+        background: var(--bg-raised);
+        padding: 0 0.5rem;
+      }
+      .tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        padding: 0.7rem 1rem;
+        border-right: 1px solid var(--line);
+        color: var(--ink-soft);
+      }
+      .tab.active {
+        color: var(--ink);
+        box-shadow: inset 0 -2px 0 var(--accent);
+      }
+      .tab .glyph { color: var(--accent); font-size: 0.6rem; }
+
+      .content {
+        flex: 1;
+        padding: clamp(1.5rem, 4vw, 4rem);
+        max-width: 860px;
+      }
+
+      /* ---- Responsive: collapse sidebar to a top strip ---- */
+      @media (max-width: 860px) {
+        .app { grid-template-columns: 1fr; }
+        .explorer {
+          position: static;
+          height: auto;
+          flex-direction: row;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 1rem;
+          padding: 1rem;
+        }
+        .explorer-label { display: none; }
+        .tree {
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 0.25rem;
+        }
+        .explorer-footer {
+          margin-top: 0;
+          flex-direction: row;
+          align-items: center;
+          gap: 0.75rem;
+        }
+        .socials { flex-direction: row; gap: 0.75rem; }
+        .content { padding: 1.25rem; }
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Reveal from '../components/Reveal.tsx';
+
+const projects = [
+  {
+    name: 'proyek-ai-tim',
+    year: '2026',
+    summary: 'Proyek AI yang sedang berjalan bersama tim. Berperan sebagai Project Manager sekaligus Frontend Developer, mengatur alur kerja tim dan membangun tampilan serta visualisasi produk.',
+    stack: ['React', 'TypeScript', 'Vite'],
+    repo: '',
+    demo: '',
+  },
+  {
+    name: 'hebat-dokter',
+    year: '2025',
+    summary: 'Platform kesehatan dengan fitur kalkulator BMI & kalori, menu makanan sehat, tantangan konsistensi gaya hidup sehat, profil dokter terpercaya, artikel & video kesehatan, hingga event olahraga bareng. Berperan sebagai Frontend Developer.',
+    stack: ['React', 'TypeScript', 'Vite'],
+    repo: '',
+    demo: 'https://hebat-dokter-master-n5jwvo.free.laravel.cloud/',
+  },
+];
+---
+
+<Layout fileName="projects" title="Proyek — Rafi Bima Tjahyadi">
+  <p class="eyebrow">projects</p>
+  <h1>Proyek</h1>
+  <p class="intro">
+    Daftar proyek yang pernah saya kerjakan, diurutkan dari yang terbaru.
+  </p>
+
+  <ul class="listing">
+    {projects.map((p, i) => (
+      <Reveal client:visible delay={i * 0.08} as="li" className="entry">
+        <div class="entry-head">
+          <span class="glyph">📁</span>
+          <span class="name">{p.name}</span>
+          <span class="year">{p.year}</span>
+        </div>
+        <p class="summary">{p.summary}</p>
+        <div class="tags">
+          {p.stack.map((s) => <span class="tag">{s}</span>)}
+        </div>
+        <div class="entry-links">
+          {p.repo && <a href={p.repo} target="_blank" rel="noopener">repo →</a>}
+          {p.demo && <a href={p.demo} target="_blank" rel="noopener">demo →</a>}
+        </div>
+      </Reveal>
+    ))}
+  </ul>
+
+  <section class="block">
+    <h2>Pengalaman lain</h2>
+    <p>
+      Di luar IT, saya juga punya pengalaman kerja di bidang <strong>sales &amp; promotion</strong>,
+      menawarkan dan mempromosikan berbagai macam produk. Pengalaman ini melatih
+      kemampuan komunikasi yang cukup terpakai saat menjelaskan produk ke user
+      maupun berkoordinasi dengan tim.
+    </p>
+  </section>
+
+  <style>
+    .intro { max-width: 56ch; }
+    .listing {
+      list-style: none;
+      padding: 0;
+      margin: 2rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .entry-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+    }
+    .entry-head .glyph { font-size: 0.9rem; }
+    .name { font-weight: 700; font-size: 1.02rem; }
+    .year { color: var(--ink-soft); font-size: 0.82rem; margin-left: auto; }
+    .summary { margin: 0.6rem 0 0.6rem; max-width: 60ch; }
+    .entry-links { display: flex; gap: 1rem; font-family: var(--font-mono); font-size: 0.85rem; }
+    .block p { max-width: 60ch; }
+  </style>
+</Layout>

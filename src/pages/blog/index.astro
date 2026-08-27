@@ -1,0 +1,62 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import Reveal from '../../components/Reveal.tsx';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('id-ID', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<Layout fileName="blog" title="Blog — Rafi Bima Tjahyadi">
+  <p class="eyebrow">blog</p>
+  <h1>Tulisan</h1>
+  <p class="intro">
+    Catatan seputar proses kerja saya, mulai dari peran sebagai project manager,
+    tantangan teknis, sampai pelajaran dari proyek yang saya kerjakan.
+  </p>
+
+  <ul class="listing">
+    {posts.map((post, i) => (
+      <Reveal client:visible delay={i * 0.08} as="li" className="entry">
+        <a href={`/blog/${post.id}`} class="title">{post.data.title}</a>
+        <div class="meta">
+          <time>{fmt(post.data.pubDate)}</time>
+          {post.data.tags.map((t) => <span class="tag">{t}</span>)}
+        </div>
+        <p class="desc">{post.data.description}</p>
+      </Reveal>
+    ))}
+  </ul>
+
+  <style>
+    .intro { max-width: 56ch; }
+    .listing {
+      list-style: none;
+      padding: 0;
+      margin: 2rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0.4rem 0 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+    .desc { margin: 0; max-width: 60ch; }
+  </style>
+</Layout>

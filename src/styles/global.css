@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  /* ---- Color tokens ---- */
+  --bg: #eff1ed;          /* cool paper */
+  --bg-raised: #ffffff;   /* file/card surface */
+  --ink: #14171a;         /* primary text */
+  --ink-soft: #52585c;    /* secondary text */
+  --line: #d7d9d2;        /* hairlines / borders */
+  --accent: #c98a2b;      /* dijon amber — links, active state */
+  --accent-soft: #f1dfb8; /* amber highlight fill */
+  --sage: #4f6e57;        /* muted green — tags, status */
+  --sage-soft: #dbe6dd;
+
+  /* ---- Type tokens ---- */
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius: 3px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  letter-spacing: -0.01em;
+}
+
+p { margin: 0 0 1em; color: var(--ink-soft); }
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sage);
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.15em 0.55em;
+  border-radius: var(--radius);
+  background: var(--sage-soft);
+  color: var(--sage);
+  margin: 0 0.35em 0.35em 0;
+}
+
+/* Shared classes applied directly to React (Reveal/motion) elements —
+   these can't carry Astro's scoped-CSS attribute, so they live here globally. */
+.block { margin-top: 2.5rem; }
+
+.entry {
+  padding: 1.35rem 1.5rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.entry:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px rgba(20, 23, 26, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

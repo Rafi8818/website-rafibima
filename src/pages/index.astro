@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Reveal from '../components/Reveal.tsx';
+
+const skills = [
+  'React', 'TypeScript', 'Vite', 'UI/UX', 'Project Management', 'Komunikasi & Presentasi',
+];
+---
+
+<Layout fileName="index" title="Rafi Bima Tjahyadi — Frontend Developer & Project Manager">
+  <Reveal client:visible>
+    <p class="eyebrow">README.md</p>
+    <h1>Halo, saya Rafi Bima Tjahyadi.</h1>
+    <p class="lede">
+      Saya frontend developer yang juga terbiasa memegang peran project manager,
+      fokus saya di sisi tampilan, visualisasi, dan memastikan proyek berjalan
+      terarah dari perencanaan sampai rilis. Sebelum masuk ke dunia IT, saya juga
+      punya pengalaman di sales & promotion, jadi terbiasa berkomunikasi dan
+      menjelaskan sesuatu dengan jelas ke orang lain, modal yang cukup terpakai
+      saat kerja lintas tim.
+    </p>
+  </Reveal>
+
+  <Reveal client:visible delay={0.1} as="section" className="block">
+    <h2>Sedang mengerjakan</h2>
+    <p>
+      Saat ini saya sedang mengerjakan sebuah proyek AI bersama tim, dengan peran
+      ganda sebagai <strong>Project Manager</strong> sekaligus <strong>Frontend Developer</strong>,
+      mengatur alur kerja tim sekaligus membangun tampilan dan visualisasi produk
+      menggunakan React, TypeScript, dan Vite.
+    </p>
+  </Reveal>
+
+  <Reveal client:visible delay={0.15} as="section" className="block">
+    <h2>Tools & keahlian</h2>
+    <div class="tags">
+      {skills.map((s) => <span class="tag">{s}</span>)}
+    </div>
+  </Reveal>
+
+  <Reveal client:visible delay={0.2} as="section" className="block">
+    <h2>Lihat lebih lanjut</h2>
+    <ul class="links">
+      <li><a href="/projects">→ Daftar proyek yang pernah saya kerjakan</a></li>
+      <li><a href="/blog">→ Tulisan tentang hal-hal yang saya pelajari</a></li>
+      <li><a href="/contact">→ Cara menghubungi saya</a></li>
+    </ul>
+  </Reveal>
+
+  <style>
+    .lede { font-size: 1.08rem; max-width: 60ch; }
+    .tags { display: flex; flex-wrap: wrap; }
+    .links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+    .links a { font-family: var(--font-mono); font-size: 0.95rem; }
+  </style>
+</Layout>

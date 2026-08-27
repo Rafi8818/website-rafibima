@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('id-ID', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<Layout fileName={post.data.title} title={`${post.data.title} — Rafi Bima Tjahyadi`} description={post.data.description}>
+  <a class="back" href="/blog">← kembali ke blog</a>
+  <p class="eyebrow">{fmt(post.data.pubDate)}</p>
+  <h1>{post.data.title}</h1>
+  <div class="tags">
+    {post.data.tags.map((t: string) => <span class="tag">{t}</span>)}
+  </div>
+
+  <article class="prose">
+    <Content />
+  </article>
+
+  <style>
+    .back {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+    .tags { margin: 0.75rem 0 2rem; }
+    .prose { max-width: 68ch; }
+    .prose :global(h2) { margin-top: 2rem; }
+    .prose :global(p) { color: var(--ink); }
+    .prose :global(code) {
+      background: var(--sage-soft);
+      padding: 0.1em 0.4em;
+      border-radius: var(--radius);
+      font-size: 0.9em;
+    }
+    .prose :global(a) { color: var(--accent); }
+  </style>
+</Layout>
